@@ -1,0 +1,156 @@
+/* 1. የቀለም መገለጫዎች (Variables) */
+:root {
+    --primary-color: #5d4037; /* ጥቁር ቡናማ */
+    --accent-color: #d4af37;  /* ወርቃማ */
+    --bg-color: #fcfaf5;      /* ለስላሳ ነጭ */
+}
+
+/* 2. አጠቃላይ ገጽታ */
+body {
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 3. የካርዶቹ መያዣ (Grid) */
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;         /* ካርዶቹ 6 ሲሞሉ ወደ ታች እንዲወርዱ ያደርጋል */
+    gap: 15px;               /* በካርዶቹ መካከል ያለው ክፍተት */
+    justify-content: center; /* ካርዶቹ መሃል ላይ እንዲሰለፉ */
+    padding: 40px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* 4. የእያንዳንዱ ካርድ ዲዛይን */
+.category-item {
+    /* (100% / 6) ማለት ስድስት ካርዶች በአንድ መስመር እንዲሰለፉ ያደርጋል */
+    width: calc(100% / 6 - 20px); 
+    min-width: 150px;       /* በትንሽ ስክሪን ላይ ካርዶቹ እንዳይጨፈለቁ */
+    background: rgb(255, 255, 255);
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #acd9ff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 5. ካርዱ ላይ ማውሱን ስታሳርፍ (Hover Effect) */
+.category-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(93, 64, 55, 0.15);
+    border-color: var(--accent-color);
+    background-color: rgb(175, 226, 255);
+}
+
+/* 6. አይኮን ቦክስ (Icon Box) */
+.icon-box {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.category-item span {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 15px;
+}
+
+/* 7. የፍለጋ ሳጥን (Search Bar) */
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    padding: 12px 25px;
+    outline: none;
+    transition: 0.3s;
+    display: block;
+    margin: 20px auto;
+}
+
+#searchInput:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* 8. ለስልክ ስክሪን ማስተካከያ (Responsive) */
+@media (max-width: 1024px) {
+    .category-item { width: calc(100% / 4 - 20px); } /* ታብሌት ላይ 4 ካርድ */
+}
+
+@media (max-width: 768px) {
+    .category-item { width: calc(100% / 3 - 20px); } /* ትልቅ ስልክ ላይ 3 ካርድ */
+}
+
+@media (max-width: 480px) {
+    .category-item { width: calc(100% / 2 - 20px); } /* ትንሽ ስልክ ላይ 2 ካርድ */
+}
+.section-title{
+    text-align: center;
+    color: aqua;
+    text-decoration: dashed;
+    size: 48px;
+    font-weight: bold;
+    font-size: 65px;
+}
+/* 1. የHeader ሙሉ ክፍል */
+.header-section {
+    position: relative;
+    width: 100%;
+    padding: 40px 0; /* ከላይና ከታች ክፍት ቦታ */
+    background: linear-gradient(to bottom, #fcfaf5, #f4f1e8); /* ለስላሳ የጀርባ ቀለም */
+    text-align: center;
+}
+
+/* 2. ለፎቶው የተለየ ፍሬም እና ዲዛይን */
+.header-image {
+    width: 90%; /* ከዳርና ከዳር ክፍተት እንዲኖረው */
+    max-width: 1000px;
+    height: 400px;
+    object-fit: cover; /* ፎቶው ሳይለጠጥ እንዲሞላ */
+    border-radius: 20px; /* ጠርዙ እንዲከበብ */
+    
+    /* የወርቅ ቀለም ያለው ግራፊክስ ጠርዝ (Border) */
+    border: 8px solid white;
+    outline: 2px solid var(--accent-color); /* ወርቃማው ቀለም */
+    outline-offset: -10px;
+
+    /* ጥላ (Shadow) ለጥልቀት */
+    box-shadow: 0 15px 35px rgba(93, 64, 55, 0.2);
+    
+    transition: transform 0.5s ease;
+}
+
+/* 3. ማውሱ ሲያርፍበት ትንሽ እንዲንቀሳቀስ */
+.header-image:hover {
+    transform: scale(1.02); /* ትንሽ ገፋ ይላል */
+}
+
+/* 4. በፎቶው ላይ የሚመጣ ጽሑፍ ካለ (አማራጭ) */
+.section-title {
+    margin-top: 30px;
+    font-size: 28px;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+/* ለሞባይል ሙሉ ስክሪን (Full Screen) እንዲሆን */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* በስልክ ሲነካ (Touch) የሚያምር ጥላ እንዲኖረው */
+.category-item:active {
+    transform: scale(0.95);
+    background-color: #f0f0f0;
+}
